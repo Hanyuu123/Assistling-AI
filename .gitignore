@@ -1,0 +1,19 @@
+# Windows build and self-test outputs
+*.exe
+*.pdb
+*.user
+.vs/
+bin/
+obj/
+*.log
+tests.txt
+test-error.txt
+/source/*.png
+/*.png
+/Assistling.ico
+
+# Local settings and account data
+settings.json
+connections.bin
+.env
+.env.*
