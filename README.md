@@ -1,6 +1,6 @@
 # Assistling AI
 
-**Current version: v1.2.1** · Windows 11 · [Portable download](portable/Assistling.exe) · Unsigned
+**Current version: v1.2.1** · Windows 11 · [Portable download](portable/Assistling.exe) · Unsigned · [Non-commercial use only](LICENSE.md)
 
 **Assistling** is a draggable Windows companion. It offers shortcuts for the app you're using, answers questions and can suggest what to try next in a window you choose.
 
@@ -96,3 +96,9 @@ Use a publicly trusted code-signing certificate in the current user's Personal s
 The script builds and tests in a temporary directory, signs with SHA-256, requests a DigiCert timestamp and checks the signature. It prints the verified candidate path and hash. Review the candidate before replacing the portable download and updating the version, signing status and checksum above. Keep private keys out of the repository. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) can still warn about a newly signed build.
 
 Assistling is an independent project and is not affiliated with OpenAI or Ollama.
+
+## Licence
+
+Assistling is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use is not licensed. You may use, modify and share Assistling for permitted purposes under the licence. When sharing copies, include the licence text or its URL and preserve any required notices.
+
+The licence defines permitted purposes, including personal projects and use by the organisations listed in its **Noncommercial Organizations** section. Third-party services and models have their own terms.
