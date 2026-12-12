@@ -15,18 +15,6 @@
 
 Offline tips use the active application's name to choose a built-in suggestion. They don't need an image of your screen.
 
-### Windows launch warnings
-
-The v1.2.1 executable has no verified publisher. Windows SmartScreen may show an unrecognised app warning. If Defender reports a specific threat, stop and investigate it before running the file.
-
-To compare a download with the repository build, open PowerShell in the download folder and run `Get-FileHash .\Assistling.exe -Algorithm SHA256`. The expected SHA-256 for this portable build is
-
-```text
-E0CEA4429E2AE89575630085BF06AA734A99AA671D4CCE228657E73D4BB9C0D4
-```
-
-A match confirms identical bytes. It does not verify the publisher or establish safety.
-
 ## Ask a question
 
 <img src="docs/images/expanded.png" width="550" alt="Expanded prompt bar with a monitor button on the left and send arrow on the right.">
