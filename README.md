@@ -1,5 +1,7 @@
 # Assistling AI
 
+**Current version: v1.2.1** · Windows 11 · [Portable download](portable/Assistling.exe) · Unsigned
+
 **Assistling** is a draggable Windows companion. It offers shortcuts for the app you're using, answers questions and can suggest what to try next in a window you choose.
 
 <img src="docs/images/tip.png" width="550" alt="Assistling suggests Ctrl + D to edit repeated words in VS Code.">
@@ -12,6 +14,18 @@
 4. Click **Ask**, type `/tip` and press **Enter**. This works without an account. Try `/fact` for a fun fact or `/help` for commands.
 
 Offline tips use the active application's name to choose a built-in suggestion. They don't need an image of your screen.
+
+### Windows launch warnings
+
+The v1.2.1 executable has no verified publisher. Windows SmartScreen may show an unrecognised app warning. If Defender reports a specific threat, stop and investigate it before running the file.
+
+To compare a download with the repository build, open PowerShell in the download folder and run `Get-FileHash .\Assistling.exe -Algorithm SHA256`. The expected SHA-256 for this portable build is
+
+```text
+E0CEA4429E2AE89575630085BF06AA734A99AA671D4CCE228657E73D4BB9C0D4
+```
+
+A match confirms identical bytes. It does not verify the publisher or establish safety.
 
 ## Ask a question
 
@@ -82,5 +96,15 @@ if ($test.ExitCode -eq 0) { Get-Content "$work\tests.txt" } else { Get-Content "
 ```
 
 The example images are rendered from the app with sample content. Tests exercise the Windows UI and synthetic window capture. Sign-in and provider responses are simulated, so passing checks do not establish live service availability.
+
+### Sign a release (maintainers)
+
+Use a publicly trusted code-signing certificate in the current user's Personal store with access to its private key. Open a Windows SDK developer shell with [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) on PATH. From PowerShell in the repository root, run [the release script](tools/sign-release.ps1) with your certificate's thumbprint.
+
+```powershell
+.\tools\sign-release.ps1 -Thumbprint '<40 hexadecimal characters>'
+```
+
+The script builds and tests in a temporary directory, signs with SHA-256, requests a DigiCert timestamp and checks the signature. It prints the verified candidate path and hash. Review the candidate before replacing the portable download and updating the version, signing status and checksum above. Keep private keys out of the repository. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) can still warn about a newly signed build.
 
 Assistling is an independent project and is not affiliated with OpenAI or Ollama.
