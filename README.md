@@ -85,16 +85,6 @@ if ($test.ExitCode -eq 0) { Get-Content "$work\tests.txt" } else { Get-Content "
 
 The example images are rendered from the app with sample content. Tests exercise the Windows UI and synthetic window capture. Sign-in and provider responses are simulated, so passing checks do not establish live service availability.
 
-### Sign a release (maintainers)
-
-Use a publicly trusted code-signing certificate in the current user's Personal store with access to its private key. Open a Windows SDK developer shell with [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) on PATH. From PowerShell in the repository root, run [the release script](tools/sign-release.ps1) with your certificate's thumbprint.
-
-```powershell
-.\tools\sign-release.ps1 -Thumbprint '<40 hexadecimal characters>'
-```
-
-The script builds and tests in a temporary directory, signs with SHA-256, requests a DigiCert timestamp and checks the signature. It prints the verified candidate path and hash. Review the candidate before replacing the portable download and updating the version, signing status and checksum above. Keep private keys out of the repository. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) can still warn about a newly signed build.
-
 Assistling is an independent project and is not affiliated with OpenAI or Ollama.
 
 ## Licence
